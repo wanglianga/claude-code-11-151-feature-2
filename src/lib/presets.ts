@@ -63,6 +63,36 @@ export function ambiguousDraft(): MatrixDraft {
 }
 
 /**
+ * 突发信道台随页提供的扩展 (8,4) 码（题给约定）：
+ * - 前 7 位完全沿用 hamming74Draft 的基础汉明例（H 的 7 列依次为 1..7 的三位二进制）；
+ * - 第 8 位（下标 7）= 前 7 位的异或（整体偶校验位）；
+ * - H 在原 3 个校验行后追加第 4 行全 1（整体校验 s4 = c0⊕…⊕c7），
+ *   原 3 行在第 8 列补 0；G 的每个基底行在第 8 位补该行前 7 位的奇偶值。
+ * 扩展后最小距离由 3 升到 4：半径 1 综合译码沿用 decode.ts；
+ * 配合 D∈{2,4} 交织，任意一处连续 ≤2 个线位翻转最多落到同一码字 1 位，全部真实码字可恢复。
+ */
+export function extendedHamming84Draft(): MatrixDraft {
+  const base = hamming74Draft();
+  const n = 8;
+  const k = 4;
+  const d = emptyDraft(n, k);
+  for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 7; j++) d.h[i][j] = base.h[i][j];
+    d.h[i][7] = 0;
+  }
+  for (let j = 0; j < n; j++) d.h[3][j] = 1; // 整体偶校验行
+  for (let i = 0; i < k; i++) {
+    let parity = 0;
+    for (let j = 0; j < 7; j++) {
+      d.g[i][j] = base.g[i][j];
+      parity ^= base.g[i][j];
+    }
+    d.g[i][7] = parity; // 末位 = 前 7 位异或
+  }
+  return d;
+}
+
+/**
  * 非系统 G 小例 (n=6,k=3)：先任取满秩 H，再由零空间取 G，
  * G 的任意 k 列都不保证构成单位阵，强调“不能假定前 k 位即消息”。
  */

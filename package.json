@@ -10,7 +10,8 @@
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "test": "vitest run",
     "test:watch": "vitest",
-    "bench": "vite-node scripts/bench.ts"
+    "bench": "vite-node scripts/bench.ts",
+    "burst:ref": "vite-node scripts/burst-ref.ts"
   },
   "dependencies": {
     "react": "^18.3.1",

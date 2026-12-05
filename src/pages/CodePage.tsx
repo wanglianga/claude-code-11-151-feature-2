@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { MatrixEditor } from '../components/MatrixEditor';
 import { draftFromCode, emptyDraft, publishDraft, republish, uid } from '../lib/code';
-import { ambiguousDraft, hamming74Draft, nonsystematicDraft } from '../lib/presets';
+import { ambiguousDraft, extendedHamming84Draft, hamming74Draft, nonsystematicDraft } from '../lib/presets';
 import { storage } from '../lib/storage';
 import type { CodeDef, MatrixDraft, PublishIssue } from '../lib/types';
 
@@ -109,6 +109,9 @@ export function CodePage({ codes, selected, onSelect, onChanged, goExperiment }:
             </button>
             <button onClick={() => { setEditingId(null); setDraft(nonsystematicDraft()); setName('非系统G例'); }}>
               非系统 G 例 (6,3)
+            </button>
+            <button onClick={() => { setEditingId(null); setDraft(extendedHamming84Draft()); setName('扩展汉明 (8,4) 突发码'); }}>
+              扩展 (8,4) 突发码（前7汉明+末位异或）
             </button>
           </div>
         </div>

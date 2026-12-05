@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { CodePage } from './pages/CodePage';
 import { ExperimentPage } from './pages/ExperimentPage';
 import { BatchPage } from './pages/BatchPage';
+import { BurstPage } from './pages/BurstPage';
 import { storage } from './lib/storage';
 import type { CodeDef } from './lib/types';
 
-type Tab = 'code' | 'experiment' | 'batch';
+type Tab = 'code' | 'experiment' | 'batch' | 'burst';
 
 export function App(): JSX.Element {
   const [tab, setTab] = useState<Tab>('code');
@@ -32,7 +33,7 @@ export function App(): JSX.Element {
     <div className="app">
       <header className="top">
         <h1>二元线性码通信实验台</h1>
-        <span className="sub">GF(2) · n≤32 · k≤16 · 矩阵编辑 / 逐位信道翻转 / 综合译码 / IndexedDB 持久化</span>
+        <span className="sub">GF(2) · n≤32 · k≤16 · 矩阵编辑 / 逐位信道翻转 / 综合译码 / 突发交织 tick 仿真 / IndexedDB 持久化</span>
       </header>
       <nav className="tabs">
         <button className={tab === 'code' ? 'active' : ''} onClick={() => setTab('code')}>
@@ -43,6 +44,9 @@ export function App(): JSX.Element {
         </button>
         <button className={tab === 'batch' ? 'active' : ''} onClick={() => setTab('batch')}>
           ③ 批量实验
+        </button>
+        <button className={tab === 'burst' ? 'active' : ''} onClick={() => setTab('burst')}>
+          ④ 突发信道台
         </button>
       </nav>
 
@@ -63,6 +67,7 @@ export function App(): JSX.Element {
             <ExperimentPage codes={codes} selected={selected} onSelect={setSelectedId} />
           )}
           {tab === 'batch' && <BatchPage codes={codes} selected={selected} onSelect={setSelectedId} />}
+          {tab === 'burst' && <BurstPage goCodePage={() => setTab('code')} />}
         </>
       )}
     </div>
